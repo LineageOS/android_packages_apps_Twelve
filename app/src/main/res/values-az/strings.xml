@@ -70,7 +70,7 @@
     <string name="audio_file_type">Fayl növü</string>
     <string name="audio_file_type_unknown">Bilinmir</string>
     <string name="audio_format_compression">Sıxışdırma</string>
-    <string name="audio_sample_rate">Nümunə sürət</string>
+    <string name="audio_sample_rate">Örnək sürət</string>
     <string name="audio_sample_rate_format">%1$s kHz</string>
     <string name="audio_sample_rate_unknown">Bilinmir</string>
     <string name="audio_channel_count">Kanal sayı</string>
@@ -104,7 +104,7 @@
     <string name="audio_format_compression_lossless">İtkisiz</string>
     <string name="audio_format_compression_uncompressed">Sıxışdırılmamış</string>
     <string name="audio_output_issue_downsampling">Nümunə tezliyi azaltma</string>
-    <string name="audio_output_issue_downsampling_description">Çıxış cihazı, hədəf nümunə tezliyini dəstəkləmədiyi üçün tətbiq hazırda səsi aşağı tezliyə çevirir.</string>
+    <string name="audio_output_issue_downsampling_description">Çıxış cihazı, hədəf örnək tezliyini dəstəkləmədiyi üçün tətbiq hazırda səsi aşağı tezliyə çevirir.</string>
     <string name="audio_output_issue_pcm_float_mode_disabled">32-bit üzən nöqtəli çıxac sıradan çıxarılıb</string>
     <string name="audio_output_issue_pcm_float_mode_disabled_description">Səs keyfiyyəti 32-bit üzən nöqtəli çıxış rejimindən faydalana bilər. Bu funksiyanı tətbiqin ayarlarından fəallaşdıra bilərsiniz</string>
     <string name="audio_output_issue_downmixing">Kanal birləşdirmə</string>
@@ -118,7 +118,7 @@
     <string name="provider_argument_use_legacy_authentication">Köhnə kimlik doğrulamanı istifadə et</string>
     <string name="provider_argument_volume_name">Həcm adı</string>
     <string name="provider_argument_validation_error_required">Bir dəyər tələb olunur</string>
-    <string name="provider_argument_validation_error_malformed_http_uri">Yararlı bir HTTP və ya HTTPS URL olmalıdır (məsələn, http://192.168.1.100 və ya https://google.com)</string>
+    <string name="provider_argument_validation_error_malformed_http_uri">Keçərli bir HTTP və ya HTTPS URL olmalıdır (məsələn, http://192.168.1.100 və ya https://google.com)</string>
     <string name="no_provider">Provayder yoxdur</string>
     <string name="providers">Provayderlər</string>
     <string name="add_provider_action">Əlavə et</string>
@@ -205,8 +205,8 @@
     <string name="subsonic_server_version">Server versiyası</string>
     <string name="subsonic_supports_opensubsonic">OpenSubsonic uzantılarını dəstəkləyir</string>
     <string name="subsonic_license">Lisenziya</string>
-    <string name="subsonic_license_valid">Yararlı</string>
-    <string name="subsonic_license_invalid">Yararsız</string>
+    <string name="subsonic_license_valid">Keçərli</string>
+    <string name="subsonic_license_invalid">Keçərsiz</string>
     <string name="jellyfin_server_name">Server adı</string>
     <string name="jellyfin_version">Versiya</string>
     <string name="jellyfin_product_name">Məhsul adı</string>

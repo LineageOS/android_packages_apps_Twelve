@@ -177,6 +177,8 @@
     <string name="sort_by_title">Tittel</string>
     <string name="sort_by_unknown">Ukjend</string>
     <string name="activity_most_played_albums">Mest spela album</string>
+    <string name="activity_most_played_artists">Mest spela artistar</string>
+    <string name="activity_most_played_genres">Mest spela sjangrar</string>
     <string name="activity_most_played_songs">Mest spela songar</string>
     <string name="activity_random_albums">Tilfeldige album</string>
     <string name="activity_random_artists">Tilfeldige artistar</string>
