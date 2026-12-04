@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <privapp-permissions package="org.lineageos.twelve">
+        <permission name="android.permission.ACCESS_BROADCAST_RADIO" />
+    </privapp-permissions>
+</permissions>

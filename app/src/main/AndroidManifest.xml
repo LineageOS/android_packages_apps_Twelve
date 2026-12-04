@@ -7,12 +7,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="org.lineageos.twelve">
 
+    <uses-permission
+        android:name="android.permission.ACCESS_BROADCAST_RADIO"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission
         android:name="android.permission.MANAGE_MEDIA"
         tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
@@ -59,6 +63,19 @@
                 <!--<data android:mimeType="vnd.android.cursor.item/playlist" />-->
 
                 <data android:scheme="content" />
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:name=".RadioActivity"
+            android:exported="true"
+            android:label="FM Radio">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
         </activity>
