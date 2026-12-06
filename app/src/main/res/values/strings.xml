@@ -8,6 +8,7 @@
 
     <!-- Toast messages -->
     <string name="app_permissions_toast">Permissions not granted by the user.</string>
+    <string name="local_network_permissions_toast">Allow nearby devices access to connect to this local server.</string>
     <string name="visualizer_permissions_toast">Record audio permission is required for the visualizer.</string>
 
     <!-- Main fragment sections -->

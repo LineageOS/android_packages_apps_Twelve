@@ -23,6 +23,12 @@ object PermissionsUtils {
         }
     }.toTypedArray()
 
+    val localNetworkPermissions = buildList {
+        if (Build.VERSION.SDK_INT >= 37) {
+            add(Manifest.permission.ACCESS_LOCAL_NETWORK)
+        }
+    }.toTypedArray()
+
     val visualizerPermissions = arrayOf(
         Manifest.permission.RECORD_AUDIO,
     )
