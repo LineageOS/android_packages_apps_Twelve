@@ -25,6 +25,7 @@ import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.lineageos.twelve.R
@@ -41,6 +42,8 @@ import org.lineageos.twelve.models.ProviderIdentifier
 import org.lineageos.twelve.models.ProviderType
 import org.lineageos.twelve.ui.recyclerview.SimpleListAdapter
 import org.lineageos.twelve.ui.views.FullscreenLoadingProgressBar
+import org.lineageos.twelve.utils.PermissionsChecker
+import org.lineageos.twelve.utils.PermissionsUtils
 import org.lineageos.twelve.viewmodels.ManageProviderViewModel
 
 /**
@@ -69,6 +72,15 @@ class ManageProviderFragment : Fragment(R.layout.fragment_manage_provider) {
     // Providers
     private var selectedProviderType: ProviderType? = null
     private val providerArguments = Bundle()
+
+    // Permissions
+    private val localNetworkPermissionsChecker = PermissionsChecker(
+        this,
+        PermissionsUtils.localNetworkPermissions,
+        optional = true,
+        permissionsDeniedStringResId = R.string.local_network_permissions_toast,
+    )
+    private var saveProviderJob: Job? = null
 
     // Recyclerview
     private val argumentsAdapter = object : SimpleListAdapter<ProviderArgument<*>, View>(
@@ -171,15 +183,26 @@ class ManageProviderFragment : Fragment(R.layout.fragment_manage_provider) {
                 return@setOnClickListener
             }
 
-            viewLifecycleOwner.lifecycleScope.launch {
-                fullscreenLoadingProgressBar.withProgress {
-                    if (viewModel.inEditMode.value) {
-                        viewModel.updateProvider(name, providerArguments)
-                    } else {
-                        viewModel.addProvider(providerType, name, providerArguments)
-                    }
+            saveProviderJob?.cancel()
+            saveProviderJob = viewLifecycleOwner.lifecycleScope.launch {
+                val saveProvider: suspend () -> Unit = {
+                    fullscreenLoadingProgressBar.withProgress {
+                        if (viewModel.inEditMode.value) {
+                            viewModel.updateProvider(name, providerArguments)
+                        } else {
+                            viewModel.addProvider(providerType, name, providerArguments)
+                        }
 
-                    findNavController().navigateUp()
+                        findNavController().navigateUp()
+                    }
+                }
+
+                if (PermissionsUtils.localNetworkPermissions.isNotEmpty() &&
+                    viewModel.usesLocalNetwork(providerArguments)
+                ) {
+                    localNetworkPermissionsChecker.withPermissionsGranted(saveProvider)
+                } else {
+                    saveProvider()
                 }
             }
         }
