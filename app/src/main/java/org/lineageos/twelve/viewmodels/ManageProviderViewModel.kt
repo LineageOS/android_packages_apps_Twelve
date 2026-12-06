@@ -19,8 +19,11 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import org.lineageos.twelve.ext.isLocalNetworkAddress
 import org.lineageos.twelve.models.FlowResult.Companion.getOrNull
 import org.lineageos.twelve.models.ProviderType
+import java.net.InetAddress
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ManageProviderViewModel(application: Application) : ProviderViewModel(application) {
@@ -91,6 +94,18 @@ class ManageProviderViewModel(application: Application) : ProviderViewModel(appl
 
     fun setProviderType(providerType: ProviderType?) {
         _selectedProviderType.value = providerType
+    }
+
+    suspend fun usesLocalNetwork(arguments: Bundle): Boolean = withContext(Dispatchers.IO) {
+        val host = arguments.getString("server")
+            ?.toHttpUrlOrNull()
+            ?.host
+            ?.trimEnd('.')
+            ?: return@withContext false
+
+        host.endsWith(".local", ignoreCase = true) ||
+                runCatching { InetAddress.getAllByName(host).any { it.isLocalNetworkAddress } }
+                    .getOrDefault(false)
     }
 
     /**
