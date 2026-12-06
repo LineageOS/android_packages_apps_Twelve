@@ -32,6 +32,7 @@ fun buildMediaItem(
     durationMs: Long? = null,
     subtitle: String? = null,
     isFavorite: Boolean? = null,
+    playlistId: String? = null,
 ): MediaItem {
     val metadata =
         MediaMetadata.Builder()
@@ -45,6 +46,7 @@ fun buildMediaItem(
             .setArtworkData(artworkData, artworkType)
             .setArtworkUri(artworkUri)
             .setMediaType(mediaType)
+            .setPlaylistId(playlistId)
             .setDiscNumber(discNumber)
             .setTrackNumber(trackNumber)
             .setDurationMs(durationMs)
