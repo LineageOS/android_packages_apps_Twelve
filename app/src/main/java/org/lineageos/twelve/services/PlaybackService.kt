@@ -102,6 +102,7 @@ class PlaybackService : MediaLibraryService() {
                 }
 
                 CommandButton.Builder(icon)
+                    .setSlots(CommandButton.SLOT_OVERFLOW)
                     .setDisplayName(resources.getString(titleStringResId))
                     .setSessionCommand(
                         SessionCommand(
@@ -133,6 +134,7 @@ class PlaybackService : MediaLibraryService() {
                 }
 
                 CommandButton.Builder(icon)
+                    .setSlots(CommandButton.SLOT_OVERFLOW)
                     .setDisplayName(resources.getString(titleStringResId))
                     .setSessionCommand(
                         SessionCommand(
@@ -467,7 +469,6 @@ class PlaybackService : MediaLibraryService() {
             })
             .setSkipSilenceEnabled(sharedPreferences.skipSilence)
             .setWakeMode(C.WAKE_MODE_NETWORK)
-            .experimentalSetDynamicSchedulingEnabled(true)
             .build()
 
         mediaLibrarySession = MediaLibrarySession.Builder(
@@ -481,7 +482,7 @@ class PlaybackService : MediaLibraryService() {
                 )
             )
             .setSessionActivity(getSingleTopActivity())
-            .setCustomLayout(getCustomLayout())
+            .setMediaButtonPreferences(getMediaButtonPreferences())
             .build()
 
         setMediaNotificationProvider(
@@ -533,7 +534,7 @@ class PlaybackService : MediaLibraryService() {
                         Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED
                     )
                 ) {
-                    mediaLibrarySession.setCustomLayout(getCustomLayout())
+                    mediaLibrarySession.setMediaButtonPreferences(getMediaButtonPreferences())
                 }
 
                 if (events.contains(Player.EVENT_AUDIO_SESSION_ID)) {
@@ -616,7 +617,7 @@ class PlaybackService : MediaLibraryService() {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun getCustomLayout() = CustomCommand.entries.mapNotNull {
+    private fun getMediaButtonPreferences() = CustomCommand.entries.mapNotNull {
         it.buildCommandButton(player, resources)
     }
 

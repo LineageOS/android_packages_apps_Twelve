@@ -172,6 +172,10 @@ class TwelveAudioSink(
         defaultAudioSink.setOffloadDelayPadding(delayInFrames, paddingInFrames)
     }
 
+    override fun setEncoderPadding(paddingInFrames: Int) {
+        defaultAudioSink.setEncoderPadding(paddingInFrames)
+    }
+
     override fun setAudioOutputProvider(audioOutputProvider: AudioOutputProvider) {
         defaultAudioSink.setAudioOutputProvider(audioOutputProvider)
     }
