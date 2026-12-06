@@ -56,6 +56,7 @@ data class Playlist(
         isPlayable = false,
         isBrowsable = true,
         mediaType = MediaMetadata.MEDIA_TYPE_PLAYLIST,
+        playlistId = uri.toString(),
         sourceUri = uri,
         artworkData = thumbnail?.bitmap?.toByteArray(),
         artworkType = thumbnail?.type?.media3Value,
