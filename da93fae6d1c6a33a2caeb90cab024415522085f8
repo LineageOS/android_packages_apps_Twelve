@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cacbf0b_f4145b8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10067
+      },
+      "writtenOn": "2026-12-08T17:08:29Z",
+      "side": 1,
+      "message": "packages/apps/Twelve/app/src/main/java/org/lineageos/twelve/ext/MediaItem.kt:49:14: error: unresolved reference \u0027setPlaylistId\u0027.\n            .setPlaylistId(playlistId)\n             ^^^^^^^^^^^^^",
+      "revId": "da93fae6d1c6a33a2caeb90cab024415522085f8",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
