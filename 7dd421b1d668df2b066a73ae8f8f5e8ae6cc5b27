@@ -34,6 +34,24 @@
       "parentUuid": "88d067e9_09d76122",
       "revId": "7dd421b1d668df2b066a73ae8f8f5e8ae6cc5b27",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7279b953_e1ffe345",
+        "filename": "app/src/main/java/org/lineageos/twelve/utils/PermissionsUtils.kt",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-08T16:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a7b6f1_9802213e",
+      "revId": "7dd421b1d668df2b066a73ae8f8f5e8ae6cc5b27",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
