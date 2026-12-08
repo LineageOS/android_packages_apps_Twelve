@@ -39,9 +39,7 @@ android_app {
     plugins: [
         "androidx.room_room-compiler-plugin",
     ],
-    javacflags: [
-        "-Aroom.schemaLocation=packages/apps/Twelve/app/schemas",
-    ],
+    room_schema_dir: "schemas",
 
     kotlin_plugins: [
         "kotlin-serialize-compiler-plugin",
