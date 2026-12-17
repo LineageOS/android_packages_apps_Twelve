@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d4ce4f_c88c872f",
+        "filename": "app/src/main/AndroidManifest.xml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-17T12:38:54Z",
+      "side": 1,
+      "message": "Alphabetical order pls",
+      "revId": "86003d3940c1a1ef09d3b93bdc425b270fc8223c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
