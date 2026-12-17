@@ -16,6 +16,24 @@
       "message": "Alphabetical order pls",
       "revId": "86003d3940c1a1ef09d3b93bdc425b270fc8223c",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9ef3c0_9f6ced6b",
+        "filename": "app/src/main/AndroidManifest.xml",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-17T12:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d4ce4f_c88c872f",
+      "revId": "86003d3940c1a1ef09d3b93bdc425b270fc8223c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
