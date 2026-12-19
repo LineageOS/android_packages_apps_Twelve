@@ -56,8 +56,8 @@ import org.lineageos.twelve.models.FlowResult.Companion.getOrNull
 import org.lineageos.twelve.models.PlaybackState
 import org.lineageos.twelve.models.RepeatMode
 import org.lineageos.twelve.models.Result
-import org.lineageos.twelve.services.PlaybackService
-import org.lineageos.twelve.services.PlaybackService.CustomCommand.Companion.sendCustomCommand
+import org.lineageos.twelve.services.CustomCommand
+import org.lineageos.twelve.services.CustomCommand.Companion.sendCustomCommand
 import org.lineageos.twelve.utils.MimeUtils
 import org.lineageos.twelve.utils.OutputConfigurationUtils
 import org.lineageos.twelve.utils.OutputConfigurationUtils.toModel
@@ -301,9 +301,9 @@ open class NowPlayingViewModel(application: Application) : TwelveViewModel(appli
     val audioSessionId = mediaControllerFlow
         .mapLatest { mediaController ->
             mediaController.sendCustomCommand(
-                PlaybackService.CustomCommand.GET_AUDIO_SESSION_ID,
+                CustomCommand.GET_AUDIO_SESSION_ID,
                 Bundle.EMPTY
-            ).extras.getInt(PlaybackService.CustomCommand.RSP_VALUE)
+            ).extras.getInt(CustomCommand.RSP_VALUE)
         }
         .flowOn(Dispatchers.Main)
         .stateIn(
