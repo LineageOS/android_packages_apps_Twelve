@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a458e51_3e5a8d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T13:19:15Z",
+      "side": 1,
+      "message": "\u003e This will also allow reporting the listens of audios played from local\ncopies while offline.\n\nThis is currently pretty useless as we don\u0027t \"download\" media and/or allow offline use (aside for local media)\n\nIf it\u0027s for a single media entry and then you go into airplane mode I\u0027m more than happy to drop it.",
+      "revId": "9736be3a551d01ff0bf9a19767126ab5f3834b03",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
