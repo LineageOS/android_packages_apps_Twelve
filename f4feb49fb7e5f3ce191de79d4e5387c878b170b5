@@ -18,6 +18,23 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62252e64_4a764134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T13:47:48Z",
+      "side": 1,
+      "message": "no worries, I\u0027ll probably take this change and take it from there.\n\nthen maybe recover my old cache/offline stuff, but I don\u0027t really use a remote provider so it might take some time",
+      "revId": "f4feb49fb7e5f3ce191de79d4e5387c878b170b5",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df747e1_a4b4108a",
