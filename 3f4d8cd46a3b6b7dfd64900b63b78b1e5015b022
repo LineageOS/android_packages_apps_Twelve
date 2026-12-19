@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609169f1_84d9cf49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-19T18:34:30Z",
+      "side": 1,
+      "message": "Can\u0027t it be !\u003d 0 if we resume playback from the resumption playlist?",
+      "revId": "3f4d8cd46a3b6b7dfd64900b63b78b1e5015b022",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
