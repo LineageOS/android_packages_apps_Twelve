@@ -22,4 +22,11 @@
         app:iconTint="?attr/colorOnSurface"
         app:showAsAction="ifRoom" />
 
+    <item
+        android:id="@+id/availableOffline"
+        android:checkable="true"
+        android:title="@string/available_offline"
+        android:visible="false"
+        app:showAsAction="never" />
+
 </menu>

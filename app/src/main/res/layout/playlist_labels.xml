@@ -25,4 +25,15 @@
         android:textColor="?attr/colorOnSurfaceVariant"
         tools:text="7 tracks, 51 minutes" />
 
+    <TextView
+        android:id="@+id/offlineStatusTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textAppearance="?attr/textAppearanceLabelLarge"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone"
+        tools:text="3 of 7 tracks downloaded"
+        tools:visibility="visible" />
+
 </LinearLayout>

@@ -5,14 +5,19 @@
 
 package org.lineageos.twelve.fragments
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -44,6 +49,7 @@ import org.lineageos.twelve.ext.updatePadding
 import org.lineageos.twelve.models.Audio
 import org.lineageos.twelve.models.Error
 import org.lineageos.twelve.models.FlowResult
+import org.lineageos.twelve.models.OfflinePlaylistStatus
 import org.lineageos.twelve.models.Playlist
 import org.lineageos.twelve.ui.dialogs.EditTextMaterialAlertDialogBuilder
 import org.lineageos.twelve.ui.recyclerview.SimpleListAdapter
@@ -79,10 +85,12 @@ class PlaylistFragment : CollapsingToolbarLayoutFragment(R.layout.fragment_playl
     private val thumbnailImageView by getViewProperty<ImageView>(R.id.thumbnailImageView)
     private val toolbar by getViewProperty<MaterialToolbar>(R.id.toolbar)
     private val tracksInfoTextView by getViewProperty<TextView>(R.id.tracksInfoTextView)
+    private val offlineStatusTextView by getViewProperty<TextView>(R.id.offlineStatusTextView)
 
     // Menu items
     private val deletePlaylistMenuItem get() = toolbar.menu.findItem(R.id.deletePlaylist)
     private val renamePlaylistMenuItem get() = toolbar.menu.findItem(R.id.renamePlaylist)
+    private val availableOfflineMenuItem get() = toolbar.menu.findItem(R.id.availableOffline)
 
     // Recyclerview
     private val adapter by lazy {
@@ -128,6 +136,11 @@ class PlaylistFragment : CollapsingToolbarLayoutFragment(R.layout.fragment_playl
     private val permissionsChecker = PermissionsChecker(
         this, PermissionsUtils.mainPermissions
     )
+
+    // Lets the downloads notification show their progress, they work without it anyway
+    private val notificationsPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) {}
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -202,6 +215,19 @@ class PlaylistFragment : CollapsingToolbarLayoutFragment(R.layout.fragment_playl
 
                 R.id.deletePlaylist -> {
                     showDeletePlaylistAlertDialog()
+                    true
+                }
+
+                R.id.availableOffline -> {
+                    val availableOffline = !it.isChecked
+
+                    if (availableOffline) {
+                        requestNotificationsPermission()
+                    }
+
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        viewModel.setAvailableOffline(availableOffline)
+                    }
                     true
                 }
 
@@ -340,6 +366,58 @@ class PlaylistFragment : CollapsingToolbarLayoutFragment(R.layout.fragment_playl
                 renamePlaylistMenuItem.isVisible = playlistMetadataCanBeEdited
                 deletePlaylistMenuItem.isVisible = playlistMetadataCanBeEdited
             }
+        }
+
+        launch {
+            viewModel.canBeMadeAvailableOffline.collectLatest {
+                availableOfflineMenuItem.isVisible = it
+            }
+        }
+
+        launch {
+            viewModel.isAvailableOffline.collectLatest {
+                availableOfflineMenuItem.isChecked = it
+            }
+        }
+
+        launch {
+            viewModel.offlineStatus.collectLatest { offlineStatus ->
+                offlineStatusTextView.isVisible = offlineStatus != null
+                offlineStatusTextView.text = offlineStatus?.let { getOfflineStatusText(it) }
+            }
+        }
+    }
+
+    private fun getOfflineStatusText(offlineStatus: OfflinePlaylistStatus) = when {
+        offlineStatus.isComplete -> resources.getQuantityString(
+            R.plurals.offline_status_downloaded,
+            offlineStatus.totalCount,
+            offlineStatus.totalCount
+        )
+
+        offlineStatus.isWaitingForNetwork -> getString(
+            R.string.offline_status_waiting_for_wifi,
+            offlineStatus.downloadedCount,
+            offlineStatus.totalCount
+        )
+
+        else -> getString(
+            R.string.offline_status_downloading,
+            offlineStatus.downloadedCount,
+            offlineStatus.totalCount
+        )
+    }
+
+    private fun requestNotificationsPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return
+        }
+
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        if (ContextCompat.checkSelfPermission(requireContext(), permission) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationsPermissionLauncher.launch(permission)
         }
     }
 

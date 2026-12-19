@@ -59,6 +59,9 @@ fun buildMediaItem(
         .setMediaId(mediaId)
         .setMediaMetadata(metadata)
         .setUri(sourceUri)
+        // Lets the player find the downloaded copy of the audio, if any, even though the source
+        // URI may change between sessions, for example when it contains an authentication token
+        .setCustomCacheKey(mediaId)
         .setMimeType(mimeType)
         .build()
 }
