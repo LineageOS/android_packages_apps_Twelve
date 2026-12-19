@@ -7,6 +7,7 @@ package org.lineageos.twelve.repositories
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -20,8 +21,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
 import org.lineageos.twelve.database.TwelveDatabase
 import org.lineageos.twelve.datasources.AmpacheDataSource
@@ -30,6 +35,7 @@ import org.lineageos.twelve.datasources.MediaStoreDataSource
 import org.lineageos.twelve.datasources.SubsonicDataSource
 import org.lineageos.twelve.ext.Bundle
 import org.lineageos.twelve.ext.SPLIT_LOCAL_DEVICES_KEY
+import org.lineageos.twelve.ext.hasInternetFlow
 import org.lineageos.twelve.ext.preferenceFlow
 import org.lineageos.twelve.ext.splitLocalDevices
 import org.lineageos.twelve.ext.storageVolumesFlow
@@ -158,6 +164,24 @@ class ProvidersRepository(
                 }
             }
         }
+
+    // Network
+    private val connectivityManager = context.getSystemService(ConnectivityManager::class.java)
+
+    /**
+     * Emits once when collected, then every time the device can reach the internet again after
+     * not being able to, telling that the data of the remote providers may now be loaded.
+     */
+    val internetRegained = connectivityManager.hasInternetFlow()
+        .drop(1) // The current state isn't a change
+        .filter { hasInternet -> hasInternet }
+        .map { }
+        .onStart { emit(Unit) }
+        .shareIn(
+            coroutineScope,
+            started = SharingStarted.WhileSubscribed(replayExpirationMillis = 0),
+            replay = 1,
+        )
 
     // All providers
     val allProvidersToArguments = combine(

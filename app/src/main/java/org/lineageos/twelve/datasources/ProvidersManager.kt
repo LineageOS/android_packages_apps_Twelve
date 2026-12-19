@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -105,6 +106,13 @@ class ProvidersManager<T : ProvidersManager.Instance>(
             initialValue = mapOf(),
         )
 
+    // Emits the instances again every time the device can reach the internet again, so that the
+    // data that couldn't be loaded from a remote provider while offline gets loaded again
+    private val providerIdsToInstanceReloadedOnInternet = combine(
+        providerIdsToInstance,
+        providersRepository.internetRegained,
+    ) { providerIdsToInstance, _ -> providerIdsToInstance }
+
     /**
      * @see MediaDataSource.providerOf
      */
@@ -123,7 +131,7 @@ class ProvidersManager<T : ProvidersManager.Instance>(
     fun <R> flatMapWithInstanceOf(
         providerIdentifier: ProviderIdentifier,
         block: suspend T.() -> Flow<Result<R, Error>>,
-    ) = providerIdsToInstance.flatMapLatest { providerIdsToType ->
+    ) = providerIdsToInstanceReloadedOnInternet.flatMapLatest { providerIdsToType ->
         providerIdsToType[providerIdentifier.typeId]?.block() ?: flowOf(
             Result.Failure(Error.NOT_FOUND)
         )
@@ -133,7 +141,7 @@ class ProvidersManager<T : ProvidersManager.Instance>(
     fun <R> flatMapWithInstanceOf(
         vararg mediaItemUris: Uri,
         block: suspend T.() -> Flow<Result<R, Error>>,
-    ) = providerIdsToInstance.flatMapLatest { providerIdsToType ->
+    ) = providerIdsToInstanceReloadedOnInternet.flatMapLatest { providerIdsToType ->
         providerIdsToType.firstNotNullOfOrNull { (_, instance) ->
             instance.takeIf {
                 mediaItemUris.all { mediaItemUri ->
@@ -147,7 +155,7 @@ class ProvidersManager<T : ProvidersManager.Instance>(
     fun <R> mapWithInstanceOf(
         providerIdentifier: ProviderIdentifier,
         block: suspend T.() -> Result<R, Error>,
-    ) = providerIdsToInstance.mapLatest { providerIdsToType ->
+    ) = providerIdsToInstanceReloadedOnInternet.mapLatest { providerIdsToType ->
         providerIdsToType[providerIdentifier.typeId]?.block() ?: Result.Failure(Error.NOT_FOUND)
     }
 
@@ -155,7 +163,7 @@ class ProvidersManager<T : ProvidersManager.Instance>(
     fun <R> mapWithInstanceOf(
         vararg mediaItemUris: Uri,
         block: suspend T.() -> Result<R, Error>,
-    ) = providerIdsToInstance.mapLatest { providerIdsToType ->
+    ) = providerIdsToInstanceReloadedOnInternet.mapLatest { providerIdsToType ->
         providerIdsToType.firstNotNullOfOrNull { (_, instance) ->
             instance.takeIf {
                 mediaItemUris.all { mediaItemUri ->
