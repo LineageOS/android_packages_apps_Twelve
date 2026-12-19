@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6ced1a_8afc8a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T13:30:25Z",
+      "side": 1,
+      "message": "This is fine, but can you use https://review.lineageos.org/c/LineageOS/android_packages_apps_Twelve/+/459035 as a baseline?\n\nIt\u0027s more or less equivalent, it just misses the download part.\n\nFeel free to take over the change and pick it into 24.0\n\nNB: The \"report later if offline\" change should be the last one in the chain, as it proves to be useful only with offline mode added",
+      "revId": "1d2a319758735a99a1831cb5a800e829415693d9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a106f8d_8113548a",
+        "filename": "app/src/main/java/org/lineageos/twelve/fragments/PlaylistFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T13:30:25Z",
+      "side": 1,
+      "message": "Please use the pre-existing PermissionsUtils to handle permission requests.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 9
+      },
+      "revId": "1d2a319758735a99a1831cb5a800e829415693d9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
