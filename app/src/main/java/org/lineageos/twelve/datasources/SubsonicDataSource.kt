@@ -709,6 +709,17 @@ class SubsonicDataSource(
         Result.Success(Unit)
     }
 
+    override suspend fun onAudioListened(
+        audioUri: Uri,
+        startedAtMs: Long,
+    ) = providersManager.doWithInstanceOf(audioUri) {
+        subsonicClient.scrobble(
+            ids = listOf(audioUri.lastPathSegment!!),
+            times = listOf(startedAtMs),
+            submission = true,
+        )
+    }
+
     override suspend fun setFavorite(
         audioUri: Uri,
         isFavorite: Boolean

@@ -198,6 +198,14 @@ class PlaybackService : MediaLibraryService() {
         (application as TwelveApplication).outputConfigurationRepository
     }
 
+    private val listenTracker by lazy {
+        ListenTracker(player, lifecycleScope) { mediaId, startedAtMs ->
+            lifecycleScope.launch {
+                mediaRepository.onAudioListened(mediaId.toUri(), startedAtMs)
+            }
+        }
+    }
+
     private val analyticsListener by lazy {
         object : AnalyticsListener {
             override fun onEvents(player: Player, events: AnalyticsListener.Events) {
@@ -494,6 +502,7 @@ class PlaybackService : MediaLibraryService() {
         )
 
         player.addAnalyticsListener(analyticsListener)
+        player.addListener(listenTracker)
 
         lifecycleScope.launch {
             player.listen { events ->
@@ -581,6 +590,7 @@ class PlaybackService : MediaLibraryService() {
         closeAudioEffectSession()
 
         player.removeAnalyticsListener(analyticsListener)
+        player.removeListener(listenTracker)
 
         player.release()
         mediaLibrarySession.release()
