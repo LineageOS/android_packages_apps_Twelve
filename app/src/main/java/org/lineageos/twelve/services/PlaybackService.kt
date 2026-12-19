@@ -48,6 +48,7 @@ import org.lineageos.twelve.ext.stopPlaybackOnTaskRemoved
 import org.lineageos.twelve.ext.typedRepeatMode
 import org.lineageos.twelve.models.RepeatMode
 import org.lineageos.twelve.services.listener.AudioEffectSessionListener
+import org.lineageos.twelve.services.listener.AudioListenedListener
 import org.lineageos.twelve.services.listener.AudioPlayedListener
 import org.lineageos.twelve.services.listener.MediaButtonPreferencesListener
 import org.lineageos.twelve.services.listener.NowPlayingWidgetListener
@@ -90,6 +91,7 @@ class PlaybackService : MediaLibraryService() {
         listOf(
             ResumptionPlaylistListener(resumptionPlaylistRepository, lifecycleScope),
             AudioPlayedListener(mediaRepository, lifecycleScope),
+            AudioListenedListener(mediaRepository, lifecycleScope),
             NowPlayingWidgetListener(context = this, lifecycleScope),
             MediaButtonPreferencesListener(resources, mediaLibrarySession),
             AudioEffectSessionListener(context = this),

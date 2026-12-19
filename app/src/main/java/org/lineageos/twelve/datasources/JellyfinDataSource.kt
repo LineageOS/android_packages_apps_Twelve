@@ -635,6 +635,18 @@ class JellyfinDataSource(
         )
     }
 
+    override suspend fun onAudioListened(
+        audioUri: Uri,
+        startedAtMs: Long,
+        durationMs: Long,
+    ) = providersManager.doWithInstanceOf(audioUri) {
+        val itemId = UUID.fromString(audioUri.lastPathSegment!!)
+        client.broadcastPlaybackStart(
+            itemId = itemId,
+            positionTicks = durationMs,
+        )
+    }
+
     override suspend fun setFavorite(
         audioUri: Uri,
         isFavorite: Boolean

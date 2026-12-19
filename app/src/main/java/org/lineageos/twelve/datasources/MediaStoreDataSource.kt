@@ -893,6 +893,12 @@ class MediaStoreDataSource(
     override suspend fun onAudioPlayed(
         audioUri: Uri,
         positionMs: Long,
+    ): MediaRequestStatus<Unit> = Result.Success(Unit)
+
+    override suspend fun onAudioListened(
+        audioUri: Uri,
+        startedAtMs: Long,
+        durationMs: Long,
     ): MediaRequestStatus<Unit> {
         val relatedMediaUris = MediaStoreAudioUri.from(audioUri)?.let {
             contentResolver.queryFlow(
