@@ -23,6 +23,7 @@ import org.lineageos.twelve.database.dao.AmpacheProviderDao
 import org.lineageos.twelve.database.dao.FavoriteDao
 import org.lineageos.twelve.database.dao.JellyfinProviderDao
 import org.lineageos.twelve.database.dao.MediaStatsDao
+import org.lineageos.twelve.database.dao.PendingListenDao
 import org.lineageos.twelve.database.dao.PlaylistDao
 import org.lineageos.twelve.database.dao.PlaylistItemCrossRefDao
 import org.lineageos.twelve.database.dao.PlaylistWithItemsDao
@@ -32,6 +33,7 @@ import org.lineageos.twelve.database.entities.AmpacheProvider
 import org.lineageos.twelve.database.entities.Favorite
 import org.lineageos.twelve.database.entities.JellyfinProvider
 import org.lineageos.twelve.database.entities.LocalMediaStats
+import org.lineageos.twelve.database.entities.PendingListen
 import org.lineageos.twelve.database.entities.Playlist
 import org.lineageos.twelve.database.entities.PlaylistItemCrossRef
 import org.lineageos.twelve.database.entities.ResumptionItem
@@ -58,8 +60,11 @@ import org.lineageos.twelve.database.entities.SubsonicProvider
 
         /* Local Media Stats */
         LocalMediaStats::class,
+
+        /* Listens */
+        PendingListen::class,
     ],
-    version = 10,
+    version = 11,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -70,6 +75,7 @@ import org.lineageos.twelve.database.entities.SubsonicProvider
         // 7 to 8 is done manually
         AutoMigration(from = 8, to = 9),
         AutoMigration(from = 9, to = 10, spec = TwelveDatabase.Companion.MigrationSpec9To10::class),
+        AutoMigration(from = 10, to = 11),
     ],
 )
 @TypeConverters(
@@ -81,6 +87,7 @@ abstract class TwelveDatabase : RoomDatabase() {
     abstract fun getFavoriteDao(): FavoriteDao
     abstract fun getJellyfinProviderDao(): JellyfinProviderDao
     abstract fun getLocalMediaStatsProviderDao(): MediaStatsDao
+    abstract fun getPendingListenDao(): PendingListenDao
     abstract fun getPlaylistDao(): PlaylistDao
     abstract fun getPlaylistItemCrossRefDao(): PlaylistItemCrossRefDao
     abstract fun getPlaylistWithItemsDao(): PlaylistWithItemsDao

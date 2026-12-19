@@ -13,6 +13,7 @@ import coil3.SingletonImageLoader
 import com.google.android.material.color.DynamicColors
 import kotlinx.coroutines.MainScope
 import org.lineageos.twelve.database.TwelveDatabase
+import org.lineageos.twelve.repositories.ListensRepository
 import org.lineageos.twelve.repositories.MediaRepository
 import org.lineageos.twelve.repositories.OutputConfigurationRepository
 import org.lineageos.twelve.repositories.ProvidersRepository
@@ -30,6 +31,7 @@ class TwelveApplication : Application(), SingletonImageLoader.Factory {
         MediaRepository(applicationContext, coroutineScope, providersRepository, database)
     }
     val resumptionPlaylistRepository by lazy { ResumptionPlaylistRepository(database) }
+    val listensRepository by lazy { ListensRepository(mediaRepository, database) }
     val outputConfigurationRepository by lazy { OutputConfigurationRepository() }
 
     override fun onCreate() {

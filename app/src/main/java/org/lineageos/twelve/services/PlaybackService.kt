@@ -9,6 +9,8 @@ import android.app.PendingIntent
 import android.content.Intent
 import android.content.res.Resources
 import android.media.audiofx.AudioEffect
+import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Bundle
 import android.util.Log
 import androidx.annotation.OptIn
@@ -190,6 +192,10 @@ class PlaybackService : MediaLibraryService() {
         (application as TwelveApplication).mediaRepository
     }
 
+    private val listensRepository by lazy {
+        (application as TwelveApplication).listensRepository
+    }
+
     private val providersRepository by lazy {
         (application as TwelveApplication).providersRepository
     }
@@ -201,7 +207,22 @@ class PlaybackService : MediaLibraryService() {
     private val listenTracker by lazy {
         ListenTracker(player, lifecycleScope) { mediaId, startedAtMs ->
             lifecycleScope.launch {
-                mediaRepository.onAudioListened(mediaId.toUri(), startedAtMs)
+                listensRepository.onAudioListened(mediaId.toUri(), startedAtMs)
+            }
+        }
+    }
+
+    private val connectivityManager by lazy {
+        getSystemService(ConnectivityManager::class.java)
+    }
+
+    // Reports the listens kept while offline as soon as a network is available. This is also
+    // called right after registering if a network is already available, which reports the
+    // listens left over from a previous run.
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            lifecycleScope.launch {
+                listensRepository.reportPendingListens()
             }
         }
     }
@@ -503,6 +524,7 @@ class PlaybackService : MediaLibraryService() {
 
         player.addAnalyticsListener(analyticsListener)
         player.addListener(listenTracker)
+        connectivityManager.registerDefaultNetworkCallback(networkCallback)
 
         lifecycleScope.launch {
             player.listen { events ->
@@ -591,6 +613,7 @@ class PlaybackService : MediaLibraryService() {
 
         player.removeAnalyticsListener(analyticsListener)
         player.removeListener(listenTracker)
+        connectivityManager.unregisterNetworkCallback(networkCallback)
 
         player.release()
         mediaLibrarySession.release()
