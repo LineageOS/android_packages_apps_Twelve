@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e79a3420_23c600fd",
+        "filename": "app/src/main/java/org/lineageos/twelve/datasources/JellyfinDataSource.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T18:03:48Z",
+      "side": 1,
+      "message": "I\u0027ll see if jellyfin has an equivalent \"played\"\nOtherwise I can extend onAudioListened to include duration and send that?",
+      "parentUuid": "a1029879_4b8ae19d",
+      "revId": "a53ec41e6b3fc08b60cd0a3de1c95dde27af333b",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a855b55f_73fd2d13",
         "filename": "app/src/main/java/org/lineageos/twelve/datasources/MediaStoreDataSource.kt",
         "patchSetId": 3
