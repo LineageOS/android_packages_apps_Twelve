@@ -352,6 +352,14 @@ class MediaRepository(
         }
 
     /**
+     * @see MediaDataSource.onAudioListened
+     */
+    suspend fun onAudioListened(audioUri: Uri, startedAtMs: Long) =
+        withMediaItemsDataSource(audioUri) {
+            onAudioListened(audioUri, startedAtMs)
+        }
+
+    /**
      * @see MediaDataSource.setFavorite
      */
     suspend fun setFavorite(audioUri: Uri, favorite: Boolean) =

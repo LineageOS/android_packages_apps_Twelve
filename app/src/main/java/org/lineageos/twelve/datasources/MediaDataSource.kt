@@ -225,6 +225,16 @@ interface MediaDataSource {
     suspend fun onAudioPlayed(audioUri: Uri, positionMs: Long): MediaRequestStatus<Unit>
 
     /**
+     * Notify the source about an audio item having been listened to long enough to count as
+     * played.
+     * @param audioUri The URI of the audio
+     * @param startedAtMs The time at which the playback of the audio started, in milliseconds
+     *   since the epoch
+     * @return [Result.Success] if success, [Result.Failure] with an error otherwise
+     */
+    suspend fun onAudioListened(audioUri: Uri, startedAtMs: Long): MediaRequestStatus<Unit>
+
+    /**
      * Set the favorite status of an audio.
      * @param audioUri The URI of the audio
      * @param isFavorite The new favorite status
