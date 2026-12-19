@@ -13,8 +13,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import org.lineageos.twelve.ext.Bundle
 import org.lineageos.twelve.ext.applicationContext
-import org.lineageos.twelve.services.PlaybackService
-import org.lineageos.twelve.services.PlaybackService.CustomCommand.Companion.sendCustomCommand
+import org.lineageos.twelve.services.CustomCommand
+import org.lineageos.twelve.services.CustomCommand.Companion.sendCustomCommand
 
 class SettingsViewModel(application: Application) : TwelveViewModel(application) {
     // System services
@@ -26,9 +26,9 @@ class SettingsViewModel(application: Application) : TwelveViewModel(application)
     suspend fun toggleOffload(offload: Boolean) {
         withMediaController {
             sendCustomCommand(
-                PlaybackService.CustomCommand.TOGGLE_OFFLOAD,
+                CustomCommand.TOGGLE_OFFLOAD,
                 Bundle {
-                    putBoolean(PlaybackService.CustomCommand.ARG_VALUE, offload)
+                    putBoolean(CustomCommand.ARG_VALUE, offload)
                 }
             )
         }
@@ -38,9 +38,9 @@ class SettingsViewModel(application: Application) : TwelveViewModel(application)
     suspend fun toggleSkipSilence(skipSilence: Boolean) {
         withMediaController {
             sendCustomCommand(
-                PlaybackService.CustomCommand.TOGGLE_SKIP_SILENCE,
+                CustomCommand.TOGGLE_SKIP_SILENCE,
                 Bundle {
-                    putBoolean(PlaybackService.CustomCommand.ARG_VALUE, skipSilence)
+                    putBoolean(CustomCommand.ARG_VALUE, skipSilence)
                 }
             )
         }
