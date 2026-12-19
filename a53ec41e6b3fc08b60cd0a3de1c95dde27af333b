@@ -36,6 +36,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "746c8a43_2674b4db",
+        "filename": "app/src/main/java/org/lineageos/twelve/datasources/JellyfinDataSource.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T18:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79a3420_23c600fd",
+      "revId": "a53ec41e6b3fc08b60cd0a3de1c95dde27af333b",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a855b55f_73fd2d13",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "If we decide listened is nicer than played, yes\nwhat do you think?",
       "parentUuid": "a855b55f_73fd2d13",
+      "revId": "a53ec41e6b3fc08b60cd0a3de1c95dde27af333b",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f0679d_860c9d2e",
+        "filename": "app/src/main/java/org/lineageos/twelve/datasources/MediaStoreDataSource.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T18:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec5ddba8_9b05b145",
       "revId": "a53ec41e6b3fc08b60cd0a3de1c95dde27af333b",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
