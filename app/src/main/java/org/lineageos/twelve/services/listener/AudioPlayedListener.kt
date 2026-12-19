@@ -19,7 +19,7 @@ class AudioPlayedListener(
         if (events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION)) {
             scope.launch {
                 player.currentMediaItem?.mediaId?.let {
-                    repository.onAudioPlayed(it.toUri(), player.currentPosition)
+                    repository.onAudioPlayed(it.toUri())
                 }
             }
         }

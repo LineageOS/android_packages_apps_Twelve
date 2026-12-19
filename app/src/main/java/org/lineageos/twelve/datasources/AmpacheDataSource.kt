@@ -682,7 +682,6 @@ class AmpacheDataSource(
 
     override suspend fun onAudioPlayed(
         audioUri: Uri,
-        positionMs: Long,
     ): MediaRequestStatus<Unit> = Result.Success(Unit)
 
     override suspend fun onAudioListened(

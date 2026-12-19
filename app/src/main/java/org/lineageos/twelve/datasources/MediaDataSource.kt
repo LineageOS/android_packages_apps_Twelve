@@ -219,10 +219,9 @@ interface MediaDataSource {
     /**
      * Notify the source about an audio item being played.
      * @param audioUri The URI of the audio
-     * @param positionMs The position of the audio in milliseconds
      * @return [Result.Success] if success, [Result.Failure] with an error otherwise
      */
-    suspend fun onAudioPlayed(audioUri: Uri, positionMs: Long): MediaRequestStatus<Unit>
+    suspend fun onAudioPlayed(audioUri: Uri): MediaRequestStatus<Unit>
 
     /**
      * Notify the source about an audio item having been listened to long enough to count as

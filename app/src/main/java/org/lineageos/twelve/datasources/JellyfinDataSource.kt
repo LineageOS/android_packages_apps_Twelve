@@ -626,12 +626,10 @@ class JellyfinDataSource(
 
     override suspend fun onAudioPlayed(
         audioUri: Uri,
-        positionMs: Long,
     ) = providersManager.doWithInstanceOf(audioUri) {
         val itemId = UUID.fromString(audioUri.lastPathSegment!!)
         client.broadcastPlaybackStart(
             itemId = itemId,
-            positionTicks = positionMs,
         )
     }
 

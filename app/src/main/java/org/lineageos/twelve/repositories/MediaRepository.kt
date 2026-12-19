@@ -346,9 +346,9 @@ class MediaRepository(
     /**
      * @see MediaDataSource.onAudioPlayed
      */
-    suspend fun onAudioPlayed(audioUri: Uri, positionMs: Long) =
+    suspend fun onAudioPlayed(audioUri: Uri) =
         withMediaItemsDataSource(audioUri) {
-            onAudioPlayed(audioUri, positionMs)
+            onAudioPlayed(audioUri)
         }
 
     /**

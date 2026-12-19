@@ -703,7 +703,6 @@ class SubsonicDataSource(
 
     override suspend fun onAudioPlayed(
         audioUri: Uri,
-        positionMs: Long,
     ): MediaRequestStatus<Unit> = providersManager.doWithInstanceOf(audioUri) {
         subsonicClient.scrobble(ids = listOf(audioUri.lastPathSegment!!), submission = false)
         Result.Success(Unit)
