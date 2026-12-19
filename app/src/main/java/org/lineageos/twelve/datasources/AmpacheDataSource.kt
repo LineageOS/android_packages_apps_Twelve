@@ -685,6 +685,11 @@ class AmpacheDataSource(
         positionMs: Long,
     ): MediaRequestStatus<Unit> = Result.Success(Unit)
 
+    override suspend fun onAudioListened(
+        audioUri: Uri,
+        startedAtMs: Long,
+    ): MediaRequestStatus<Unit> = Result.Success(Unit)
+
     override suspend fun setFavorite(
         audioUri: Uri,
         isFavorite: Boolean,
