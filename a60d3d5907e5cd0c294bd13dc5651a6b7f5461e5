@@ -33,6 +33,24 @@
       "message": "Make it inherit AutoCloseable",
       "revId": "a60d3d5907e5cd0c294bd13dc5651a6b7f5461e5",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f64083_affae4db",
+        "filename": "app/src/main/java/org/lineageos/twelve/services/listener/PlaybackListener.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-19T18:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e0fa87_421fbcab",
+      "revId": "a60d3d5907e5cd0c294bd13dc5651a6b7f5461e5",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
